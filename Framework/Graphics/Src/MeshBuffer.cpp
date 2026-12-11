@@ -77,7 +77,6 @@ void MoonEngine::Graphics::MeshBuffer::CreateVertexBuffer(const void* vertices, 
 	D3D11_BUFFER_DESC bufferDesc{};
 	bufferDesc.ByteWidth = vertexCount * vertexSize;
 	bufferDesc.Usage = (isDynamic) ? D3D11_USAGE_DYNAMIC : D3D11_USAGE_DEFAULT;
-	bufferDesc.Usage = D3D11_USAGE_DEFAULT;
 	bufferDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
 	bufferDesc.MiscFlags = 0;
 	bufferDesc.StructureByteStride = 0;

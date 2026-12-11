@@ -1,11 +1,14 @@
 C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\Src\Camera.cpp;C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\x64\Debug\Camera.obj
 C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\Src\ConstantBuffer.cpp;C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\x64\Debug\ConstantBuffer.obj
+C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\Src\DebugUI.cpp;C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\x64\Debug\DebugUI.obj
 C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\Src\GraphicsSystem.cpp;C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\x64\Debug\GraphicsSystem.obj
 C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\Src\MeshBuffer.cpp;C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\x64\Debug\MeshBuffer.obj
 C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\Src\MeshBuilder.cpp;C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\x64\Debug\MeshBuilder.obj
 C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\Src\PixelShader.cpp;C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\x64\Debug\PixelShader.obj
 C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\Src\Precompiled.cpp;C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\x64\Debug\Precompiled.obj
+C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\Src\RenderTarget.cpp;C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\x64\Debug\RenderTarget.obj
 C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\Src\Sampler.cpp;C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\x64\Debug\Sampler.obj
+C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\Src\SimpleDraw.cpp;C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\x64\Debug\SimpleDraw.obj
 C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\Src\Texture.cpp;C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\x64\Debug\Texture.obj
 C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\Src\TextureManager.cpp;C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\x64\Debug\TextureManager.obj
 C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\Src\VertexShader.cpp;C:\Users\zmuno\Documents\Local\moon-engine\Framework\Graphics\x64\Debug\VertexShader.obj

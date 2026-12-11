@@ -145,15 +145,6 @@ void SimpleDraw::AddAABB(float minX, float minY, float minZ, float maxX, float m
 	AddLine(trf, brf, color);
 	AddLine(brf, blf, color);
 	AddLine(blf, tlf, color);
-	const Math::Vector3 trf = { maxX, maxY, minZ };
-	const Math::Vector3 brf = { maxX, minY, minZ };
-	const Math::Vector3 tlf = { minX, maxY, minZ };
-	const Math::Vector3 blf = { minX, minY, minZ };
-
-	const Math::Vector3 trb = { maxX, maxY, maxZ };
-	const Math::Vector3 brb = { maxX, minY, maxZ };
-	const Math::Vector3 tlb = { minX, maxY, maxZ };
-	const Math::Vector3 blb = { minX, minY, maxZ };
 
 	// front
 	AddLine(trf, brf, color);
@@ -174,6 +165,47 @@ void SimpleDraw::AddAABB(float minX, float minY, float minZ, float maxX, float m
 	// bottom
 	AddLine(blf, blb, color);
 	AddLine(brf, brb, color);
+}
+
+void SimpleDraw::AddFilledAABB(const Math::Vector3& min, const Math::Vector3& max, const Color& color)
+{
+	AddFilledAABB(min.x, min.y, min.z, max.x, max.y, max.z, color);
+}
+void SimpleDraw::AddFilledAABB(float minX, float minY, float minZ, float maxX, float maxY, float maxZ, const Color& color)
+{
+	const Math::Vector3 trf = { maxX, maxY, minZ };
+	const Math::Vector3 brf = { maxX, minY, minZ };
+	const Math::Vector3 tlf = { minX, maxY, minZ };
+	const Math::Vector3 blf = { minX, minY, minZ };
+
+	const Math::Vector3 trb = { maxX, maxY, maxZ };
+	const Math::Vector3 brb = { maxX, minY, maxZ };
+	const Math::Vector3 tlb = { minX, maxY, maxZ };
+	const Math::Vector3 blb = { minX, minY, maxZ };
+
+	// front
+	AddFace(trf, brf, blf, color);
+	AddFace(trf, blf, tlf, color);
+
+	// back
+	AddFace(trb, tlb, blb, color);
+	AddFace(trb, blb, brb, color);
+
+	// top
+	AddFace(trb, trf, tlf, color);
+	AddFace(trb, tlf, tlb, color);
+
+	// bottom
+	AddFace(brb, blf, brf, color);
+	AddFace(brb, blb, blf, color);
+
+	//right
+	AddFace(trb, brb, brf, color);
+	AddFace(trb, brf, trf, color);
+
+	// left
+	AddFace(tlb, blf, blb, color);
+	AddFace(tlb, tlf, blf, color);
 }
 
 void SimpleDraw::AddSphere(uint32_t slices, uint32_t rings, float radius, const Color& color, const Math::Vector3& origin)

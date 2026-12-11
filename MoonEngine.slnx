@@ -15,6 +15,7 @@
   </Folder>
   <Folder Name="/External/">
     <Project Path="External/DirectXTK/DirectXTK_Desktop_2022.vcxproj" Id="e0b52ae7-e160-4d32-bf3f-910b785e5a8e" />
+    <Project Path="External/ImGui/ImGui.vcxproj" Id="52d656a2-a2f4-4c54-a3c7-653427bed1e8" />
   </Folder>
   <Folder Name="/Framework/">
     <Project Path="Framework/Core/Core.vcxproj" Id="076b5156-35bc-45b8-9ed4-5fbb22da9756" />
