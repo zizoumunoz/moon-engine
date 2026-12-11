@@ -29,5 +29,6 @@
     <Project Path="VGP242/04_HelloCube/04_HelloCube.vcxproj" Id="4d209c8c-357e-48f9-9ab2-d51169a693b6" />
     <Project Path="VGP242/05_HelloMeshBuilder/05_HelloMeshBuilder.vcxproj" Id="a8332fcb-322d-4cb8-bb33-282a458e14db" />
     <Project Path="VGP242/06_HelloTextures/06_HelloTextures.vcxproj" Id="e076d61c-a376-40cf-9f25-6571632f7b46" />
+    <Project Path="VGP242/07_HelloDebug/07_HelloDebug.vcxproj" Id="b1819112-24ef-4300-8c13-8a6a2611e6e7" />
   </Folder>
 </Solution>

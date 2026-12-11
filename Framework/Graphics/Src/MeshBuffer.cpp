@@ -36,6 +36,17 @@ void MoonEngine::Graphics::MeshBuffer::SetTopology(Topology topology)
 	}
 }
 
+void MeshBuffer::Update(const void* vertices, uint32_t vertexCount)
+{
+	m_vertexCount = vertexCount;
+	auto context = GraphicsSystem::Get()->GetContext();
+
+	D3D11_MAPPED_SUBRESOURCE resource;
+	context->Map(m_vertexBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &resource);
+	memcpy(resource.pData, vertices, (vertexCount * m_vertexSize));
+	context->Unmap(m_vertexBuffer, 0);
+}
+
 void MoonEngine::Graphics::MeshBuffer::Render() const
 {
 	auto context = GraphicsSystem::Get()->GetContext();
@@ -58,20 +69,25 @@ void MoonEngine::Graphics::MeshBuffer::CreateVertexBuffer(const void* vertices, 
 {
 	m_vertexSize = vertexSize;
 	m_vertexCount = vertexCount;
+
 	auto device = GraphicsSystem::Get()->GetDevice();
 
+	const bool isDynamic = vertices == nullptr;
 	// build the vertex buffer, which stores the vertices to give to GPU
 	D3D11_BUFFER_DESC bufferDesc{};
 	bufferDesc.ByteWidth = vertexCount * vertexSize;
+	bufferDesc.Usage = (isDynamic) ? D3D11_USAGE_DYNAMIC : D3D11_USAGE_DEFAULT;
 	bufferDesc.Usage = D3D11_USAGE_DEFAULT;
 	bufferDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
 	bufferDesc.MiscFlags = 0;
 	bufferDesc.StructureByteStride = 0;
+	bufferDesc.CPUAccessFlags = (isDynamic) ? D3D10_CPU_ACCESS_WRITE : 0;
 
 	D3D11_SUBRESOURCE_DATA initData = {};
 	initData.pSysMem = vertices;
 
-	HRESULT hr = device->CreateBuffer(&bufferDesc, &initData, &m_vertexBuffer);
+	HRESULT hr = device->CreateBuffer(&bufferDesc, (isDynamic? nullptr : &initData), &m_vertexBuffer);
+
 	ASSERT(SUCCEEDED(hr), "Failed to create vertex buffer");
 }
 
