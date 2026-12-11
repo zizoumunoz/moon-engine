@@ -66,7 +66,9 @@ void App::Run(const AppConfig& config)
 		GraphicsSystem* gs = GraphicsSystem::Get();
 		gs->BeginRender();
 		m_currentState->Render();
+		DebugUI::BeginRender();
 		m_currentState->DebugUI();
+		DebugUI::EndRender();
 		gs->EndRender();
 	}
 
@@ -74,8 +76,10 @@ void App::Run(const AppConfig& config)
 	// terminate last state
 	m_currentState->Terminate();
 
-	// terminate all singletons
+	// terminate all singletons and window
+	SimpleDraw::StaticTerminate();
 	TextureManager::StaticTerminate();
+	DebugUI::StaticTerminate();
 	InputSystem::StaticTerminate();
 	GraphicsSystem::StaticTerminate();
 	myWindow.Terminate();

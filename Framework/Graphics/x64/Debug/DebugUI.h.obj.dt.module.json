@@ -3,10 +3,10 @@
     "revision": 0,
     "rules": [
         {
-            "primary-output": "x64\\Debug\\Common.obj",
+            "primary-output": "x64\\Debug\\DebugUI.obj",
             "outputs": [
-                "x64\\Debug\\Common.h.obj.dt.module.json",
-                "x64\\Debug\\Common.h.obj.dt.d.json",
+                "x64\\Debug\\DebugUI.h.obj.dt.module.json",
+                "x64\\Debug\\DebugUI.h.obj.dt.d.json",
                 "x64\\Debug\\Graphics.pch"
             ],
             "requires": []
