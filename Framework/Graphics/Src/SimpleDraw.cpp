@@ -7,6 +7,7 @@
 #include "PixelShader.h"
 #include "VertexShader.h"
 #include "VertexTypes.h"
+#include "BlendState.h"
 
 using namespace MoonEngine;
 using namespace MoonEngine::Graphics;
@@ -27,6 +28,7 @@ namespace
 		PixelShader m_pixelShader;
 		ConstantBuffer m_constantBuffer;
 		MeshBuffer m_meshBuffer;
+		BlendState m_blendState;
 
 		std::unique_ptr<VertexPC[]> m_lineVertices;
 		std::unique_ptr<VertexPC[]> m_faceVertices;
@@ -42,6 +44,7 @@ namespace
 		m_pixelShader.Initialize(shaderPath);
 		m_constantBuffer.Initialize(sizeof(Math::Matrix4));
 		m_meshBuffer.Initialize(nullptr, sizeof(VertexPC), maxVertexCount);
+		m_blendState.Initialize(BlendState::Mode::AlphaBlend);
 
 		m_lineVertices = std::make_unique<VertexPC[]>(maxVertexCount);
 		m_faceVertices = std::make_unique<VertexPC[]>(maxVertexCount);
@@ -51,6 +54,7 @@ namespace
 	}
 	void SimpleDrawImpl::Terminate()
 	{
+		m_blendState.Terminate();
 		m_faceVertices.reset();
 		m_lineVertices.reset();
 		m_meshBuffer.Terminate();
@@ -88,6 +92,8 @@ namespace
 		m_vertexShader.Bind();
 		m_pixelShader.Bind();
 
+		m_blendState.Set();
+
 		m_meshBuffer.SetTopology(MeshBuffer::Topology::Triangles);
 		m_meshBuffer.Update(m_faceVertices.get(), m_faceVertexCount);
 		m_meshBuffer.Render();
@@ -98,6 +104,8 @@ namespace
 
 		m_lineVertexCount = 0;
 		m_faceVertexCount = 0;
+
+		BlendState::ClearState();
 	}
 
 	std::unique_ptr<SimpleDrawImpl> s_instance;
