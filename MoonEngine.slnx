@@ -32,5 +32,6 @@
     <Project Path="VGP242/06_HelloTextures/06_HelloTextures.vcxproj" Id="e076d61c-a376-40cf-9f25-6571632f7b46" />
     <Project Path="VGP242/07_HelloDebug/07_HelloDebug.vcxproj" Id="b1819112-24ef-4300-8c13-8a6a2611e6e7" />
     <Project Path="VGP242/08_HelloObj/08_HelloObj.vcxproj" Id="4bc084a9-09d6-4002-8881-1dd468d4d751" />
+    <Project Path="VGP242/09_SolarSystem/09_SolarSystem.vcxproj" Id="c6be78e0-bdaa-4eb0-810a-0d61e6390d2d" />
   </Folder>
 </Solution>

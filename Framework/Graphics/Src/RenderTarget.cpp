@@ -103,9 +103,18 @@ void MoonEngine::Graphics::RenderTarget::BeginRender(Color clearColor)
 
 	// override with render target info
 	context->ClearRenderTargetView(m_renderTargetView, &clearColor.r);
-
+	context->ClearDepthStencilView(m_depthStencilView, D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, 1.0f, 0);
+	context->OMSetRenderTargets(1, &m_renderTargetView, m_depthStencilView);
+	context->RSSetViewports(1, &m_viewport);
 }
 
 void MoonEngine::Graphics::RenderTarget::EndRender()
 {
+	auto context = GraphicsSystem::Get()->GetContext();
+
+	// restore the previous values (OMGetRenderTargets added a reference, so release them after)
+	context->OMSetRenderTargets(1, &m_oldRenderTargetView, m_oldDepthStencilView);
+	context->RSSetViewports(1, &m_oldViewport);
+	SafeRelease(m_oldRenderTargetView);
+	SafeRelease(m_oldDepthStencilView);
 }
